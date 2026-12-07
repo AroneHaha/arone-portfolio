@@ -1,0 +1,117 @@
+.panel {
+  font-family: var(--font-mono);
+}
+
+.panelTabs {
+  display: flex;
+  gap: var(--space-6);
+  padding: var(--space-3) var(--space-10) 0;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-ui);
+  color: var(--text-muted);
+}
+
+.panelTabActive {
+  color: var(--text-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--space-2);
+}
+
+.body {
+  padding: var(--space-4) var(--space-7) var(--space-10) var(--space-10);
+  font-size: var(--fs-terminal);
+  line-height: var(--lh-terminal);
+  color: var(--text);
+  overflow-x: auto;
+}
+
+.line {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.path {
+  color: var(--syntax-green);
+}
+
+.prompt,
+.output {
+  color: var(--text-muted);
+}
+
+/* Contact rows and the message action as two equal columns; they stack when a column can't reach 340px. */
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min-card)), 1fr));
+  align-items: center;
+  gap: var(--space-6) var(--space-10);
+  margin: var(--space-2) 0 var(--space-6);
+}
+
+.grid {
+  display: grid;
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--size-key-col) 1fr;
+  column-gap: var(--space-3);
+  align-items: center;
+  min-height: var(--size-target); /* plain-text rows match the 44px link rows */
+}
+
+.key {
+  color: var(--syntax-purple);
+}
+
+.value {
+  margin: 0;
+  min-width: 0;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-target);
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-button);
+  font-weight: 400;
+  color: var(--accent);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.link:hover {
+  color: var(--accent-hover);
+}
+
+.action > p {
+  margin: 0 0 var(--space-3);
+  color: var(--text-muted);
+}
+
+.caret {
+  display: inline-block;
+  width: var(--size-caret-w);
+  height: var(--size-caret-h);
+  vertical-align: text-bottom;
+  background: var(--text);
+  animation: blink var(--caret-blink) steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .panelTabs,
+  .body {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+}

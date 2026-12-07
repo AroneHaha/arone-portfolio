@@ -1,0 +1,38 @@
+/* Sits behind the shell; while html[data-loading] is set, the shell is clipped away so this shows. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-editor);
+}
+
+:global(html[data-loading]) .overlay {
+  display: flex;
+}
+
+.loader {
+  font-family: var(--font-mono);
+}
+
+/*
+ * Slow the working-to-done change from the component's 200ms to 500ms so it can be seen:
+ * the dots fade out, the check fades and scales in, the label blurs across.
+ * The doubled class outranks the component's own rules.
+ */
+.loader.loader :global(.lattice-loader__run),
+.loader.loader:not([data-status="working"]) :global(.lattice-loader__mark),
+.loader.loader :global(.lattice-loader__mark .lattice-loader__cell),
+.loader.loader :global(.lattice-loader__text) {
+  transition-duration: var(--duration-loader-swap);
+}
+
+.loader.loader :global(.lattice-loader__mark) {
+  transform: scale(0.6);
+}
+
+.loader.loader:not([data-status="working"]) :global(.lattice-loader__mark) {
+  transform: none;
+}

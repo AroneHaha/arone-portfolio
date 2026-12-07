@@ -1,0 +1,121 @@
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+/* Name and email side by side when there's room, stacked on phones. */
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-card);
+  font-weight: 400;
+  line-height: var(--lh-card);
+  color: var(--text);
+}
+
+.input {
+  width: 100%;
+  min-height: var(--size-target);
+  padding: 0 var(--space-3);
+  background: var(--bg-editor);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-button);
+  box-shadow: none;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-strong);
+  transition: border-color var(--duration);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input:hover {
+  border-color: var(--text-muted);
+}
+
+.input[data-focused] {
+  border-color: var(--accent);
+}
+
+.input[data-invalid] {
+  border-color: var(--danger);
+}
+
+.textarea {
+  padding: var(--space-3);
+  resize: vertical;
+}
+
+.error {
+  font-size: var(--fs-card);
+  line-height: var(--lh-card);
+  color: var(--danger);
+}
+
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Footer bar: status on the left, send on the right. */
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  background: var(--bg-chrome);
+  border-top: 1px solid var(--border-card);
+}
+
+.status {
+  flex: 1;
+  margin: 0;
+  font-size: var(--fs-card);
+  line-height: var(--lh-card);
+  color: var(--text-muted);
+}
+
+.submit {
+  flex: none;
+  margin-left: auto;
+}
+
+.sent {
+  color: var(--syntax-green);
+}
+
+.mailLink {
+  display: inline;
+  font-weight: 400;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.mailLink:hover {
+  color: var(--accent-hover);
+}

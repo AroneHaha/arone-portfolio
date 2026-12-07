@@ -1,0 +1,167 @@
+.file {
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  padding: var(--space-5) var(--space-6) var(--space-5) 0;
+}
+
+/* Line numbers come from a CSS counter, so each one sits at the start of its import line even when it wraps. */
+.code {
+  margin: 0;
+  padding: 0 0 0 var(--size-gutter);
+  list-style: none;
+  counter-reset: line;
+  font-family: var(--font-mono);
+  font-size: var(--fs-terminal);
+  line-height: var(--lh-terminal);
+}
+
+.line {
+  position: relative;
+  counter-increment: line;
+  /* A little air between statements so each group reads as one unit when it wraps. */
+  margin-bottom: var(--space-2);
+  /* Wrapped lines indent under the first skill, like an editor's soft wrap. */
+  padding-left: var(--space-7);
+  text-indent: calc(-1 * var(--space-7));
+}
+
+.line:last-child {
+  margin-bottom: 0;
+}
+
+.line::before {
+  content: counter(line);
+  position: absolute;
+  left: calc(-1 * var(--size-gutter));
+  width: var(--size-gutter);
+  padding-right: var(--space-4);
+  box-sizing: border-box;
+  text-align: right;
+  text-indent: 0;
+  color: var(--text-faint);
+  user-select: none;
+}
+
+/* Hovering a line (its number included: ::before is part of the li) bolds it and shows its logo marquee. */
+.line {
+  cursor: pointer;
+}
+
+/* Plex Mono keeps the same advance width at 500, so the bolder line doesn't reflow. */
+.line:hover {
+  font-weight: 500;
+}
+
+.line:hover::before {
+  color: var(--text-strong);
+}
+
+.marquee {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + var(--space-1));
+  z-index: 2;
+  width: min(var(--size-marquee), 100%);
+  padding: var(--space-3) 0;
+  overflow: hidden;
+  background: var(--bg-chrome);
+  border: 1px solid var(--border-control);
+  border-top: 2px solid var(--accent);
+  border-radius: var(--radius-card);
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  line-height: var(--lh-ui);
+  text-indent: 0;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(var(--space-1));
+  transition: opacity var(--duration), transform var(--duration);
+}
+
+.line:hover .marquee {
+  opacity: 1;
+  transform: none;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+}
+
+/* Runs only while its line is hovered; speed stays the same whatever the group's size. */
+.line:hover .track {
+  animation: marquee calc(var(--count) * var(--duration-marquee-item)) linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* margin, not gap, so both copies are exactly the same width and the loop has no jump. */
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline: var(--space-3);
+  color: var(--text-muted);
+}
+
+.logo {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  fill: var(--text-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+    width: auto;
+  }
+
+  .marquee {
+    white-space: normal;
+  }
+
+  .dup {
+    display: none;
+  }
+}
+
+.keyword {
+  color: var(--syntax-purple);
+}
+
+.name {
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.punct {
+  color: var(--text-muted);
+}
+
+.string {
+  color: var(--syntax-green);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .file {
+    padding: var(--space-4);
+  }
+
+  .code {
+    padding-left: 0;
+    font-size: var(--fs-ui);
+  }
+
+  .line::before {
+    display: none;
+  }
+}

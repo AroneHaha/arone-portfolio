@@ -1,0 +1,316 @@
+.root {
+  /* Opaque and above the page loader, so the circle reveal (PageLoader.tsx) uncovers it. */
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-editor);
+}
+
+:global(html[data-loading]) .root {
+  clip-path: circle(0 at 50% 50%);
+}
+
+.row {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+/* While the chat panel is open the row must not wrap, or the panel would drop under main. */
+.rowChat {
+  flex-wrap: nowrap;
+}
+
+.main {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-editor);
+}
+
+/* Title bar */
+.titleBar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: var(--size-titlebar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-chrome);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-ui);
+  color: var(--text-muted);
+}
+
+/* Chatbot toggle at the tab row's right end: chrome-style, square corners, mono like the tabs. */
+.chatButton {
+  flex: none;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: auto;
+  min-width: var(--size-target);
+  height: auto;
+  min-height: var(--size-target);
+  padding: 0 var(--space-4);
+  border: none;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-ui);
+  font-weight: 400;
+  color: var(--text-muted);
+  cursor: pointer;
+  transform: none;
+  transition: background-color var(--duration), color var(--duration);
+}
+
+.chatButton:hover {
+  background: var(--bg-raised);
+  color: var(--text-strong);
+}
+
+.chatButton:active,
+.chatButton[data-pressed="true"] {
+  transform: none;
+}
+
+.chatButtonOpen,
+.chatButtonOpen:hover {
+  background: var(--bg-selected);
+  color: var(--text-strong);
+}
+
+/* Activity bar */
+/* Side panels stay in view while main scrolls (sticky, not fixed, so the page is still one document). */
+.activityBar,
+.explorer {
+  position: sticky;
+  top: var(--size-titlebar);
+  align-self: flex-start;
+  height: calc(100vh - var(--size-titlebar));
+  overflow-y: auto;
+}
+
+.activityBar {
+  width: var(--size-activity);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  background: var(--bg-chrome);
+  border-right: 1px solid var(--border);
+}
+
+.activityIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-target);
+  height: var(--size-target);
+  border-left: var(--border-active) solid transparent;
+  color: var(--icon-inactive);
+  transition: color var(--duration), border-color var(--duration);
+}
+
+.activityCurrent {
+  color: var(--text-strong);
+  border-left-color: var(--accent);
+}
+
+/* Explorer */
+.explorer {
+  width: var(--size-explorer);
+  flex: none;
+  padding: var(--space-3) 0;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+}
+
+.explorerHeading {
+  margin: 0 0 var(--space-2);
+  padding: 0 var(--space-4);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-ui);
+  color: var(--text-muted);
+}
+
+.explorerRoot {
+  margin: 0;
+  padding: var(--pad-row-y) var(--space-4);
+  font-weight: 600;
+  font-size: var(--fs-ui);
+  color: var(--text-strong);
+}
+
+.tree {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Rows start with an 18px icon box + 4px gap, so file names sit at --indent-root / --indent-child. */
+.treeItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: start;
+  padding: var(--pad-row-y) var(--space-4) var(--pad-row-y)
+    calc(var(--indent-root) - var(--size-tree-icon) - var(--space-1));
+  font-family: var(--font-mono);
+  font-size: var(--fs-ui);
+  font-weight: 400;
+  line-height: var(--lh-ui);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color var(--duration), color var(--duration);
+}
+
+.treeItem:hover {
+  background: var(--bg-raised);
+  color: var(--text-strong);
+}
+
+.treeCurrent,
+.treeCurrent:hover {
+  background: var(--bg-selected);
+  color: var(--text-strong);
+}
+
+/* Collapsible folder (HeroUI Disclosure). Folder icon + name: 8px + 18px icon + 4px gap = 30px, so the name lines up with root files. */
+.folderRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--pad-row-y) var(--space-4) var(--pad-row-y) var(--space-2);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  text-align: start;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color var(--duration), color var(--duration);
+}
+
+.folderRow:hover {
+  background: var(--bg-raised);
+  color: var(--text-strong);
+}
+
+/* Collapsed with the current file inside: the folder carries the highlight so the explorer still agrees. */
+.folderCurrent,
+.folderCurrent:hover {
+  background: var(--bg-selected);
+  color: var(--text-strong);
+}
+
+.folderIcon {
+  display: flex;
+  flex: none;
+}
+
+/* Right-hand arrow: points right when closed, down when open. */
+.chevron {
+  display: flex;
+  flex: none;
+  margin-left: auto;
+  transition: transform var(--duration);
+}
+
+.chevronOpen {
+  transform: rotate(90deg);
+}
+
+/* Open/close uses HeroUI's own panel animation (height + opacity, 200ms; off with reduced motion). */
+
+.treeChild {
+  padding-left: calc(var(--indent-child) - var(--size-tree-icon) - var(--space-1));
+}
+
+.fileIcon {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  width: var(--size-tree-icon);
+  color: var(--text-muted);
+}
+
+/* Tab bar */
+/* Tabs scroll inside the nav; the chatbot button beside them stays in view. */
+.tabRow {
+  position: sticky;
+  top: var(--size-titlebar);
+  z-index: 2;
+  display: flex;
+  background: var(--bg-chrome);
+  border-bottom: 1px solid var(--border);
+}
+
+.tabBar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow-x: auto;
+}
+
+.tab {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: var(--size-target);
+  border-radius: 0;
+  padding: var(--pad-tab-y) var(--pad-tab-x);
+  border-top: var(--border-active) solid transparent;
+  border-right: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-ui);
+  font-weight: 400;
+  line-height: var(--lh-ui);
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--text-strong);
+}
+
+.tabCurrent {
+  background: var(--bg-editor);
+  color: var(--text-strong);
+  border-top-color: var(--accent);
+}
+
+@media (max-width: 820px) {
+  .activityBar,
+  .explorer {
+    display: none;
+  }
+
+  .chatButton {
+    padding: 0;
+    justify-content: center;
+  }
+
+  .chatButtonLabel {
+    display: none;
+  }
+}

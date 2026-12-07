@@ -1,0 +1,78 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { sections, type SectionId } from "@/data/site";
+import { TitleBar } from "./TitleBar";
+import { ActivityBar } from "./ActivityBar";
+import { Explorer } from "./Explorer";
+import { TabBar } from "./TabBar";
+import { GuideCursor } from "@/components/GuideCursor";
+import { ChatPanel } from "./ChatPanel";
+import styles from "./shell.module.css";
+
+// One source of truth for the current section, so tabs, activity bar and explorer always agree.
+function useActiveSection(): SectionId {
+  const [active, setActive] = useState<SectionId>(sections[0].id);
+
+  useEffect(() => {
+    const els = sections
+      .map((s) => document.getElementById(s.id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const update = () => {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) return setActive(els[els.length - 1].id as SectionId);
+      // Current = last section whose top has passed 40% of the viewport.
+      const line = window.innerHeight * 0.4;
+      let current = els[0];
+      for (const el of els) if (el.getBoundingClientRect().top <= line) current = el;
+      setActive(current.id as SectionId);
+    };
+
+    // IntersectionObserver fires when any section crosses the viewport; we then pick the current one.
+    const io = new IntersectionObserver(update, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+    els.forEach((el) => io.observe(el));
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", update);
+    };
+  }, []);
+
+  return active;
+}
+
+export function Workspace({ children }: { children: React.ReactNode }) {
+  const active = useActiveSection();
+  const [chatOpen, setChatOpen] = useState(false);
+  const chatTrigger = useRef<HTMLButtonElement>(null);
+  const closeChat = () => {
+    setChatOpen(false);
+    chatTrigger.current?.focus();
+  };
+
+  return (
+    <div id="shell" className={styles.root}>
+      <a href="#content" className="skip-link">
+        Skip to content
+      </a>
+      <TitleBar />
+      <div className={`${styles.row} ${chatOpen ? styles.rowChat : ""}`}>
+        <ActivityBar active={active} />
+        <Explorer active={active} />
+        <main id="content" className={styles.main}>
+          <TabBar
+            active={active}
+            chatOpen={chatOpen}
+            onToggleChat={() => setChatOpen((o) => !o)}
+            chatTriggerRef={chatTrigger}
+          />
+          {children}
+        </main>
+        <ChatPanel open={chatOpen} onClose={closeChat} />
+      </div>
+      <GuideCursor />
+    </div>
+  );
+}

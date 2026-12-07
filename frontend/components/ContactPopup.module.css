@@ -1,0 +1,173 @@
+/* Bubble: the outer span moves on X, the inner on Y (see ContactPopup.tsx). */
+.bubbleX {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.bubble {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-bubble);
+  height: var(--size-bubble);
+  border-radius: var(--radius-pill);
+  background: var(--success);
+  color: var(--on-solid);
+}
+
+/* Modal: pinned to the bottom-right corner instead of HeroUI's centered layout. */
+.backdrop {
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.container {
+  flex: none;
+  width: auto;
+  height: auto;
+  padding: var(--space-6);
+  align-items: flex-end;
+  transform-origin: bottom right;
+}
+
+.container[data-entering] {
+  animation: pop-in var(--duration-pop) cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.container[data-exiting],
+.container[data-exiting][data-placement] {
+  animation: pop-out var(--duration) ease-in forwards;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+}
+
+.panel {
+  width: var(--size-panel);
+  max-width: calc(100vw - 2 * var(--space-6));
+  max-height: calc(100vh - var(--size-titlebar) - 2 * var(--space-6));
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border-control);
+  /* Blue top edge, like the active tab. */
+  border-top: var(--border-active) solid var(--accent);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+  pointer-events: auto;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-5);
+  background: var(--bg-chrome);
+  border-bottom: 1px solid var(--border-card);
+}
+
+.headerIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--success);
+  color: var(--on-solid);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: var(--lh-ui);
+  color: var(--text-strong);
+}
+
+.close {
+  position: static;
+  margin-left: auto;
+  width: var(--size-target);
+  height: var(--size-target);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color var(--duration), color var(--duration);
+}
+
+.close:hover {
+  background: var(--bg-raised);
+  color: var(--text-strong);
+}
+
+.body {
+  padding: 0;
+  overflow-y: auto;
+}
+
+/* Email-style header lines, in mono like the terminal. */
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border-card);
+  font-family: var(--font-mono);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+}
+
+.to {
+  margin: 0;
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+.toKey {
+  color: var(--syntax-purple);
+}
+
+.reply {
+  margin: 0;
+  color: var(--syntax-green);
+}
+
+/* Phones: a bottom sheet across the full width. */
+@media (max-width: 480px) {
+  .container {
+    width: 100%;
+    padding: 0;
+  }
+
+  .panel {
+    width: 100%;
+    max-width: 100%;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+  }
+}

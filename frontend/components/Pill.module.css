@@ -1,0 +1,13 @@
+.pill {
+  height: auto;
+  min-height: 0;
+  padding: var(--pad-pill);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  line-height: var(--lh-ui);
+  color: var(--text-muted);
+}

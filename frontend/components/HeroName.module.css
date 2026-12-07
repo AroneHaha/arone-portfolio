@@ -1,0 +1,9 @@
+/* The canvas reaches --space-6 past the line box (left, top, bottom) so the selection frame, labels and
+   specks have room; the negative margins keep the layout identical to a plain text line. */
+.canvas {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--lh-hero) * 1em + 2 * var(--space-6));
+  margin: calc(-1 * var(--space-6)) 0 calc(-1 * var(--space-6)) calc(-1 * var(--space-6));
+}

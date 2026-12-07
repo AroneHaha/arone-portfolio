@@ -1,0 +1,46 @@
+/* Outer moves on X (and fades), inner moves on Y; both start at the viewport's top-left. */
+.x {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The arrow's tip sits at the path's (3, 2.5), so pull it back onto the target point. */
+.pointer {
+  display: block;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  margin: calc(-1 * var(--space-1)) 0 0 calc(-1 * var(--space-1));
+  fill: var(--accent);
+  stroke: var(--bg-chrome);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+/* Name tag beside the pointer, like a collaborator's cursor. */
+.label {
+  position: absolute;
+  top: var(--space-5);
+  left: var(--space-4);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-button);
+  background: var(--accent);
+  color: var(--bg-chrome);
+  font-family: var(--font-sans);
+  font-size: var(--fs-card);
+  font-weight: 600;
+  line-height: var(--lh-ui);
+  white-space: nowrap;
+  transform-origin: top left;
+  animation: pop var(--duration-pop) ease-out;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}

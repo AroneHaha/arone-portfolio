@@ -1,0 +1,134 @@
+/* Every design token from CLAUDE.md section 3. Components use these, never raw values. */
+:root {
+  /* Color */
+  --bg-chrome: #0f1216;
+  --bg-editor: #14171c;
+  --bg-sidebar: #171b21;
+  --bg-card: #161b22;
+  --bg-raised: #21262d;
+  --bg-selected: #222833;
+  --border: #262c35;
+  --border-card: #30363d;
+  --border-control: #6e7681;
+  --text-strong: #e6edf3;
+  --text: #c9d1d9;
+  --text-muted: #8b949e;
+  --text-faint: #484f58;
+  --icon-inactive: #6e7681;
+  --accent: #6cb6ff;
+  --accent-hover: #a5d2ff;
+  --success: #238636;
+  --success-hover: #1a7f37;
+  --danger: #ff7b72;
+  --on-solid: #ffffff;
+  --syntax-green: #7ee787;
+  --syntax-purple: #d2a8ff;
+  --lang-react: #61dafb;
+  --lang-firebase: #ffca28;
+  --lang-nextjs: #e6edf3;
+  --lang-laravel: #ff2d20;
+  --lang-supabase: #3ecf8e;
+  --lang-mysql: #4479a1;
+  --lang-csharp: #9b4f96;
+  --lang-sqlserver: #cc2927;
+  --contrib-0: #1d2229;
+  --contrib-1: #12452f;
+  --contrib-2: #1b7344;
+  --contrib-3: #2ea35a;
+  --contrib-4: #4ade80;
+
+  /* Type: families come from next/font variables set in app/layout.tsx */
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --fs-hero: clamp(36px, 6vw, 72px);
+  --fs-h2: 22px;
+  --fs-lead: 20px;
+  --fs-body: 16px;
+  --fs-terminal: 15px;
+  --fs-button: 15px;
+  --fs-card: 14px;
+  --fs-ui: 13px;
+  --fs-micro: 12px;
+  --lh-hero: 1.05;
+  --lh-h2: 1.3;
+  --lh-body: 1.6;
+  --lh-terminal: 1.9;
+  --lh-card: 1.55;
+  --lh-ui: 1.4;
+  --lh-gutter: 28px;
+  --ls-hero: -0.02em;
+  --measure-hero: 34em;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 56px;
+  /* Component paddings fixed by CLAUDE.md section 7 */
+  --pad-card-y: 18px;
+  --gap-card: 10px;
+  --pad-tab-y: 10px;
+  --pad-tab-x: 18px;
+  --pad-row-y: 5px;
+  --pad-pill: 1px 8px;
+  --indent-root: 30px;
+  --indent-child: 46px;
+  --size-tree-icon: 18px;
+
+  /* Radius */
+  --radius-button: 6px;
+  --radius-card: 8px;
+  --radius-pill: 999px;
+  --radius-cell: 2px;
+
+  /* Fixed shell sizes */
+  --size-titlebar: 36px;
+  --size-activity: 52px;
+  --size-explorer: 232px;
+  --size-gutter: 56px;
+  --size-gutter-sm: 40px;
+  --size-target: 44px;
+  --size-icon: 22px;
+  --size-dot: 10px;
+  --size-cell: 11px;
+  --gap-cell: 3px;
+  --size-caret-w: 9px;
+  --size-caret-h: 18px;
+  --size-key-col: 110px;
+  --size-portrait: 320px;
+  --size-marquee: 320px;
+  --size-chat: 400px;
+  --max-hero: 760px;
+  --max-grid: 980px;
+  /* Centered content column: the 980px content plus the line-number gutter to its left. */
+  --max-column: calc(var(--max-grid) + var(--size-gutter));
+  --min-card: 340px;
+  --border-active: 2px;
+  --size-bubble: 56px;
+  --size-panel: 460px;
+
+  /* Motion */
+  --duration: 150ms;
+  --duration-pop: 260ms;
+  --duration-loader-swap: 500ms;
+  --duration-marquee-item: 1.6s;
+  --caret-blink: 1.1s;
+
+  /* HeroUI theme variables, mapped onto ours (shared names like --accent and --border already match) */
+  --background: var(--bg-editor);
+  --foreground: var(--text);
+  --surface: var(--bg-card);
+  --surface-foreground: var(--text);
+  --link: var(--accent);
+  --focus: var(--accent);
+  --muted: var(--text-muted);
+  --separator: var(--border);
+  --success-foreground: var(--on-solid);
+  --surface-shadow: none;
+}
