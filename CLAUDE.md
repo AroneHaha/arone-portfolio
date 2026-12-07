@@ -229,7 +229,7 @@ Structure, top to bottom, beside a line-number gutter:
 1. `h1` in mono: `# Mark Arone Dela Cruz`. The `#` is `--accent` and is a separate `<span>` with `aria-hidden="true"`; the name is `--text-strong`. The name is drawn by React Bits `TechText` (`HeroName.tsx`, by request instead of HeroUI, exception to 2.1) at the hero's own size, font and letter-spacing: the letter under the pointer (or the idle sweep) turns into a dashed outline inside an `--accent` selection frame with specks, and letters can be dragged and spring back. The real name stays in the `h1` as `sr-only` text; the canvas is `aria-hidden`. The canvas can't wrap, so on narrow screens the name shrinks to fit one line instead of wrapping. Its 10px frame labels are decorative canvas drawing, exempt from the 12px floor.
 2. Intro paragraph, `--fs-lead`, max 34em: who you are and what you build, in one or two plain sentences.
 3. Availability line in mono 15px `--syntax-green`, written like a markdown list item: `- Open to internship opportunities starting January 2027`. Remove it when it stops being true; never leave stale availability.
-4. Buttons: primary "See my projects" (scrolls to `#repos`), secondary "Download resume" (links to the real PDF; hide it if no PDF exists).
+4. Buttons: primary "See my projects" (scrolls to `#repos`), secondary "Preview resume" (by request, `ResumePreview.tsx`): opens `public/resume.pdf` in a HeroUI `Modal` (message-popup panel look, `--size-preview` wide, full height, an iframe of the PDF) with a primary "Download resume" link in its footer. Hide it if no PDF exists. The public PDF leaves out the phone number and placeholder links from `docs/`.
 5. Contribution grid (see 7.5) captioned "Contributions in 2026".
 
 Line-number gutter: mono 14px, line-height 28px, `--text-faint`, right-aligned, 16px right padding, `aria-hidden="true"`, `user-select: none`. Numbers count real visual rows loosely; don't try to sync them with text wrapping.
@@ -286,7 +286,7 @@ Line-number gutter: mono 14px, line-height 28px, `--text-faint`, right-aligned, 
   1. Prompt line: `~/portfolio` in `--syntax-green`, `$` in `--text-muted`, then the command `npm run contact`.
   2. One output line in `--text-muted`: a plain sentence such as "Say hello. I reply within a day."
   3. A 2-column grid (110px key column, 12px gap): keys in `--syntax-purple` (`email`, `github`, `facebook`, `linkedin`), values as real `<a>` links in `--accent` (`mailto:` for email). A handle that doesn't exist yet shows a plain `--text-muted` value (e.g. `coming soon`), never a sample or dead link.
-     Beside the grid (two equal columns, `minmax(min(100%, 340px), 1fr)`, vertically centered, 40px gap; stacked when narrow): a `--text-muted` question (`messageForm.prompt`) and under it the "Send me a message" button (6.4). Every grid row is at least 44px tall so text-only rows space like link rows.
+     Beside the grid (two equal columns, `minmax(min(100%, 340px), 1fr)`, vertically centered, 40px gap; stacked when narrow): a `--text-muted` question (`messageForm.prompt`) and under it the "Send me a message" button (6.4), with the secondary "Preview resume" button (6.1) beside it (by request). Every grid row is at least 44px tall so text-only rows space like link rows.
   4. Final prompt line ending in the blinking caret (9×18px block, `--text`).
 - The terminal is not a real shell. No typing input, no fake commands. The contact form opens from the button in the terminal (6.4) with real labels and inputs, never a pretend command line.
 

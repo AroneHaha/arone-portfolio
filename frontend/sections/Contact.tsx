@@ -1,6 +1,7 @@
 import { Terminal } from "@/components/Terminal";
 import { ContactPopup } from "@/components/ContactPopup";
-import { messageForm } from "@/data/site";
+import { ResumePreview } from "@/components/ResumePreview";
+import { messageForm, site } from "@/data/site";
 import styles from "./sections.module.css";
 
 export function Contact() {
@@ -12,7 +13,10 @@ export function Contact() {
       <div className={styles.contactInner}>
         <Terminal>
           <p>{messageForm.prompt}</p>
-          <ContactPopup />
+          <div className={styles.actions}>
+            <ContactPopup />
+            {site.resume && <ResumePreview href={site.resume} />}
+          </div>
         </Terminal>
       </div>
     </section>

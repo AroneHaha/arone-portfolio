@@ -12,7 +12,7 @@ export const site = {
   // Remove when it stops being true (CLAUDE.md 6.1).
   availability: "Open to internship opportunities starting January 2027",
   // Set to a file in /public (e.g. "/resume.pdf") to show the "Download resume" button.
-  resume: null as string | null,
+  resume: "/resume.pdf" as string | null,
   contributionsCaption: "Contributions in 2026",
 };
 

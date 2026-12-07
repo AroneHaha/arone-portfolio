@@ -3,6 +3,7 @@ import { LineGutter } from "@/components/editor/LineGutter";
 import { ContributionGrid } from "@/components/editor/ContributionGrid";
 import { ButtonLink } from "@/components/Button";
 import { HeroName } from "@/components/HeroName";
+import { ResumePreview } from "@/components/ResumePreview";
 import styles from "./sections.module.css";
 
 export function Readme() {
@@ -24,11 +25,7 @@ export function Readme() {
             <ButtonLink href="#repos" variant="primary">
               See my projects
             </ButtonLink>
-            {site.resume && (
-              <ButtonLink href={site.resume} download>
-                Download resume
-              </ButtonLink>
-            )}
+            {site.resume && <ResumePreview href={site.resume} />}
           </div>
           <ContributionGrid caption={site.contributionsCaption} />
         </div>

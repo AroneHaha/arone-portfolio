@@ -112,6 +112,7 @@
   --border-active: 2px;
   --size-bubble: 56px;
   --size-panel: 460px;
+  --size-preview: 880px;
 
   /* Motion */
   --duration: 150ms;
