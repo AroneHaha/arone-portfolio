@@ -38,6 +38,12 @@
   animation: pop var(--duration-pop) ease-out;
 }
 
+.flip {
+  left: auto;
+  right: var(--space-4);
+  transform-origin: top right;
+}
+
 @keyframes pop {
   from {
     opacity: 0;

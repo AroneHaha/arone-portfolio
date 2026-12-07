@@ -33,6 +33,7 @@ export function TabBar({ active, chatOpen, onToggleChat, chatTriggerRef }: Props
       </nav>
       <Button
         ref={chatTriggerRef}
+        data-guide="chatbot"
         variant="ghost"
         onPress={onToggleChat}
         aria-label={chatbot.open}

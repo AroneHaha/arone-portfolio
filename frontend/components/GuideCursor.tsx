@@ -31,7 +31,7 @@ function loaderGone() {
 // A second cursor glides from the screen centre to each explorer target (data-guide), shows a label, then fades away.
 // X and Y run on different easings so the path arcs like a hand-moved mouse. Decorative: aria-hidden, no pointer events.
 export function GuideCursor() {
-  const [label, setLabel] = useState<{ step: number; text: string } | null>(null);
+  const [label, setLabel] = useState<{ step: number; text: string; flip: boolean } | null>(null);
   const [done, setDone] = useState(false);
   const xRef = useRef<HTMLDivElement>(null);
   const yRef = useRef<HTMLDivElement>(null);
@@ -76,7 +76,8 @@ export function GuideCursor() {
         if (cancelled) return;
         px = tx;
         py = ty;
-        setLabel({ step, text: s.text });
+        // Targets on the right half (the chatbot button) get the label on the pointer's left, so it stays on screen.
+        setLabel({ step, text: s.text, flip: tx > window.innerWidth / 2 });
         await wait(HOLD_MS);
       }
 
@@ -100,7 +101,7 @@ export function GuideCursor() {
           <path d="M3 2.5 20 10l-7.2 2.1L9.6 20 3 2.5Z" />
         </svg>
         {label && (
-          <span key={label.step} className={styles.label}>
+          <span key={label.step} className={`${styles.label} ${label.flip ? styles.flip : ""}`}>
             {label.text}
           </span>
         )}

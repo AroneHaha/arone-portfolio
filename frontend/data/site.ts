@@ -54,6 +54,7 @@ export const guideTour = [
   { target: "readme", text: "Click to know more about me" },
   { target: "projects", text: "These are my projects, most built for clients" },
   { target: "terminal", text: "Any inquiries? Let's connect!" },
+  { target: "chatbot", text: "Have a question? Ask the chatbot here" },
 ];
 
 export const contact = {
