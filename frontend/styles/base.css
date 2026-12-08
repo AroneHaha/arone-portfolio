@@ -64,3 +64,11 @@ a:hover {
     animation: none !important;
   }
 }
+
+/* Theme switch (components/theme.ts): no default cross-fade; the new theme is clipped open as a circle
+   from the toggle over the old one. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

@@ -24,6 +24,18 @@
   align-items: flex-end;
 }
 
+/* The modal unmounts when the backdrop's exit animation ends (HeroUI's is 0.1s), so it holds as long as the
+   panel's pop-out; otherwise the close looks instant. */
+.backdrop[data-exiting] {
+  animation: hold var(--duration-pop) forwards;
+}
+
+@keyframes hold {
+  to {
+    opacity: 1;
+  }
+}
+
 .container {
   flex: none;
   width: auto;
@@ -39,7 +51,7 @@
 
 .container[data-exiting],
 .container[data-exiting][data-placement] {
-  animation: pop-out var(--duration) ease-in forwards;
+  animation: pop-out var(--duration-pop) cubic-bezier(0.5, 0, 0.75, 0) forwards;
 }
 
 @keyframes pop-in {
@@ -127,8 +139,96 @@
 }
 
 .body {
+  position: relative;
   padding: 0;
   overflow-y: auto;
+}
+
+/* After sending: the form fades out under the success view. */
+.formView {
+  transition: opacity var(--duration-pop);
+}
+
+.cleared {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-pop), visibility 0s var(--duration-pop);
+}
+
+/* Success view. Base styles are the end state, so reduced motion (animations off) shows it finished. */
+.sent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.sentMark {
+  width: var(--size-sent-mark);
+  height: var(--size-sent-mark);
+  margin-bottom: var(--space-3);
+  fill: none;
+  stroke: var(--syntax-green);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* Starts drawing from the top. */
+.sentCircle {
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: draw var(--duration-draw) cubic-bezier(0.65, 0, 0.35, 1) backwards;
+}
+
+.sentCheck {
+  animation: draw var(--duration-pop) ease-out var(--duration-draw) backwards;
+}
+
+.sentTitle,
+.sentText {
+  margin: 0;
+  max-width: 28em;
+  animation: rise var(--duration-pop) ease-out calc(var(--duration-draw) + var(--duration-pop)) backwards;
+}
+
+.sentTitle {
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  line-height: var(--lh-h2);
+  color: var(--text-strong);
+}
+
+/* Focused by script only (tabIndex -1, not interactive), so no focus ring. */
+.sentTitle:focus {
+  outline: none;
+}
+
+.sentText {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-muted);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-1));
+  }
 }
 
 /* Email-style header lines, in mono like the terminal. */

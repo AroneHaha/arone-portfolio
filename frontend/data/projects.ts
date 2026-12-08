@@ -21,6 +21,8 @@ export type Project = {
   // Explorer file name: kebab-case + an extension for the main stack.
   file: string;
   label: string;
+  // What I did on the project, shown on the card under its name.
+  role: string;
   description: string;
   tech: Language[];
   updated: string;
@@ -39,6 +41,7 @@ export const projects: Project[] = [
     file: "e-chatco.tsx",
     name: "E-CHATCO: An Integrated Smart-Hailing and Fleet Management Platform for Modernized Philippine Jeepney",
     label: "Capstone",
+    role: "Full-stack developer",
     description:
       "Track your jeepney live on a map, pay the fare by QR or GCash, and share your trip with family or report a lost item.",
     tech: ["nextjs", "laravel", "mysql"],
@@ -53,6 +56,7 @@ export const projects: Project[] = [
     file: "icpep-se-portal.tsx",
     name: "ICpEP.SE Portal: Online Membership Registration, Event Check-In, and Dues Tracking for BulSU Meneses",
     label: "Client project",
+    role: "Full-stack developer",
     description:
       "Online sign-up that replaced paper forms for a student chapter, plus an admin panel for payments, events and QR check-in.",
     tech: ["nextjs", "laravel", "supabase"],
@@ -67,6 +71,7 @@ export const projects: Project[] = [
     file: "havana.tsx",
     name: "Havana: A B2C E-Commerce Platform for Online Flower Ordering and Stock Management",
     label: "Client project",
+    role: "Full-stack developer",
     description:
       "Online flower shop for web and Android: browse, add to cart and check out, while the owner keeps stock and orders up to date.",
     tech: ["nextjs", "laravel", "supabase"],
@@ -81,6 +86,7 @@ export const projects: Project[] = [
     file: "batoda.cs",
     name: "BATODA: A Desktop-Based Membership and Finance Management System for Bambang IUFBBTODA",
     label: "Client project",
+    role: "Full-stack developer",
     description:
       "Desktop app that digitizes a tricycle drivers' association: member records, dues, expenses and financial reports.",
     tech: ["csharp", "sqlserver"],

@@ -21,7 +21,7 @@ export const chatTopics: ChatTopic[] = [
     label: "Projects",
     paragraphs: ["These are the projects Arone built as a full-stack developer:"],
     // Card titles are long; the part before the colon is the project's name.
-    list: projects.map((p) => ({ text: `${p.name.split(":")[0]} (${p.label.toLowerCase()})`, href: `#${projectId(p)}` })),
+    list: projects.map((p) => ({ text: `${p.name.split(":")[0]} (${p.label.toLowerCase()})`, href: `/#${projectId(p)}` })),
   },
   {
     label: "Skills",

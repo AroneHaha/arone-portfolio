@@ -21,7 +21,7 @@ function BotMessage({ children, reveal = false }: { children: ReactNode; reveal?
 
 function ContactLink() {
   return (
-    <Link href="#terminal" className={styles.link}>
+    <Link href="/#terminal" className={styles.link}>
       {chatbot.contactLink}
     </Link>
   );
@@ -122,7 +122,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
           className={styles.messages}
           role="log"
           onClick={(e) => {
-            const a = (e.target as HTMLElement).closest('a[href^="#"]');
+            const a = (e.target as HTMLElement).closest('a[href^="/#"]');
             if (a && window.matchMedia("(max-width: 820px)").matches) onClose();
           }}
         >

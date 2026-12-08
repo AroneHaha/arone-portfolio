@@ -9,6 +9,7 @@ import buttonStyles from "./Button.module.css";
 import styles from "./ContactPopup.module.css";
 
 const FLIGHT_MS = 560;
+const SENT_MS = 3000; // success animation (~1s) plus time to read it, then the popup closes itself
 
 // Reads a px token (e.g. --space-6) so the bubble lands exactly where the panel's corner will be.
 const px = (name: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
@@ -16,13 +17,23 @@ const px = (name: string) => parseFloat(getComputedStyle(document.documentElemen
 export function ContactPopup() {
   const [open, setOpen] = useState(false);
   const [flying, setFlying] = useState(false);
+  const [sent, setSent] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const bubbleX = useRef<HTMLSpanElement>(null);
   const bubbleY = useRef<HTMLSpanElement>(null);
 
+  function onSent() {
+    setSent(true);
+    closeTimer.current = setTimeout(() => setOpen(false), SENT_MS);
+  }
+
   function launch() {
     const trigger = triggerRef.current;
     if (flying) return; // Not isDisabled: disabling would drop focus, and closing the modal returns focus here.
+    // A fresh form on every open (the last success view stays until the panel has closed).
+    clearTimeout(closeTimer.current);
+    setSent(false);
     if (!trigger || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setOpen(true);
 
     setFlying(true);
@@ -98,13 +109,30 @@ export function ContactPopup() {
                 <Modal.CloseTrigger className={styles.close} aria-label="Close" />
               </Modal.Header>
               <Modal.Body className={styles.body}>
-                <div className={styles.meta}>
-                  <p className={styles.to}>
-                    <span className={styles.toKey}>{copy.toLabel}</span> {copy.email}
-                  </p>
-                  <p className={styles.reply}>- {copy.intro}</p>
+                {/* Stays in the layout (hidden) after sending, so the panel keeps its size under the success view. */}
+                <div className={`${styles.formView} ${sent ? styles.cleared : ""}`}>
+                  <div className={styles.meta}>
+                    <p className={styles.to}>
+                      <span className={styles.toKey}>{copy.toLabel}</span> {copy.email}
+                    </p>
+                    <p className={styles.reply}>- {copy.intro}</p>
+                  </div>
+                  <ContactForm onSent={onSent} />
                 </div>
-                <ContactForm />
+                {sent && (
+                  <div className={styles.sent}>
+                    {/* Circle draws itself, then the check inside it, then the text rises in. */}
+                    <svg className={styles.sentMark} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                      <circle className={styles.sentCircle} cx="32" cy="32" r="28" pathLength={1} />
+                      <path className={styles.sentCheck} d="M20 33l8 8 16-17" pathLength={1} />
+                    </svg>
+                    {/* Focus moves here (the Send button is gone), so screen readers read the confirmation. */}
+                    <p ref={(el) => el?.focus()} tabIndex={-1} className={styles.sentTitle}>
+                      {copy.sentTitle}
+                    </p>
+                    <p className={styles.sentText}>{copy.sentText}</p>
+                  </div>
+                )}
               </Modal.Body>
             </Modal.Dialog>
           </Modal.Container>

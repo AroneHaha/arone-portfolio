@@ -4,7 +4,7 @@ import styles from "./shell.module.css";
 
 // Decorative by request: icons only show the current section (the explorer and tabs do the navigating),
 // so it is plain non-focusable markup hidden from assistive tech.
-export function ActivityBar({ active }: { active: SectionId }) {
+export function ActivityBar({ active }: { active: SectionId | null }) {
   return (
     <div className={styles.activityBar} aria-hidden="true">
       {sections.map((s) => {

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import StarBorder from "./StarBorder/StarBorder";
+import { useTheme } from "./theme";
 import styles from "./ProjectHighlight.module.css";
 
 export const HIGHLIGHT_EVENT = "project:highlight";
@@ -15,6 +16,7 @@ export function ProjectHighlight({ id, children }: { id: string; children: React
   const ref = useRef<HTMLDivElement>(null);
   const [look, setLook] = useState<Look | null>(null);
   const [trigger, setTrigger] = useState(0);
+  const theme = useTheme();
 
   useEffect(() => {
     if (ref.current) {
@@ -26,7 +28,7 @@ export function ProjectHighlight({ id, children }: { id: string; children: React
     };
     window.addEventListener(HIGHLIGHT_EVENT, onHighlight);
     return () => window.removeEventListener(HIGHLIGHT_EVENT, onHighlight);
-  }, [id]);
+  }, [id, theme]); // re-read --accent when the theme flips
 
   return (
     <div ref={ref} id={id} className={styles.slot}>
@@ -38,6 +40,7 @@ export function ProjectHighlight({ id, children }: { id: string; children: React
           trigger={trigger}
           hover="none"
           clickPulse={false}
+          theme={theme}
           color={look.color}
           radius={look.radius}
           thickness={1}

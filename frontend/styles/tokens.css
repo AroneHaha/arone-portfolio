@@ -1,5 +1,7 @@
 /* Every design token from CLAUDE.md section 3. Components use these, never raw values. */
 :root {
+  color-scheme: dark;
+
   /* Color */
   --bg-chrome: #0f1216;
   --bg-editor: #14171c;
@@ -113,10 +115,14 @@
   --size-bubble: 56px;
   --size-panel: 460px;
   --size-preview: 880px;
+  --size-sent-mark: 64px;
 
   /* Motion */
   --duration: 150ms;
   --duration-pop: 260ms;
+  --duration-spin: 500ms;
+  --duration-draw: 500ms; /* message-sent circle */
+  --ease-spin: cubic-bezier(0.34, 1.4, 0.64, 1); /* slight overshoot so the spin settles */
   --duration-loader-swap: 500ms;
   --duration-marquee-item: 1.6s;
   --caret-blink: 1.1s;
@@ -132,4 +138,38 @@
   --separator: var(--border);
   --success-foreground: var(--on-solid);
   --surface-shadow: none;
+}
+
+/* Light theme (theme toggle in the tab bar). Same names, light values; contrast table in CLAUDE.md 3.1a.
+   html[...] outranks :root, so the HeroUI mappings above pick these up too. */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-chrome: #eef1f4;
+  --bg-editor: #ffffff;
+  --bg-sidebar: #f6f8fa;
+  --bg-card: #f8fafc;
+  --bg-raised: #e8ecf0;
+  --bg-selected: #dce4ed;
+  --border: #d8dee4;
+  --border-card: #d0d7de;
+  --border-control: #6e7781;
+  --text-strong: #1f2328;
+  --text: #343a42;
+  --text-muted: #57606a;
+  --text-faint: #a8b1bb;
+  --icon-inactive: #6e7781;
+  --accent: #0a5dc2;
+  --accent-hover: #07448e;
+  --success: #1f7a33;
+  --success-hover: #19652a;
+  --danger: #b8312b;
+  --syntax-green: #17702f;
+  --syntax-purple: #7339c9;
+  --lang-nextjs: #1f2328;
+  --contrib-0: #ebeef1;
+  --contrib-1: #a6e3b5;
+  --contrib-2: #5cc46f;
+  --contrib-3: #2d9a47;
+  --contrib-4: #1b6e31;
 }

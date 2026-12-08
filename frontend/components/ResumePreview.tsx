@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Button, Modal } from "@heroui/react";
 import { ButtonLink } from "./Button";
 import buttonStyles from "./Button.module.css";
@@ -8,17 +8,26 @@ import popup from "./ContactPopup.module.css";
 import styles from "./ResumePreview.module.css";
 
 // Opens the resume PDF in a HeroUI Modal first; the download button lives inside it.
-export function ResumePreview({ href }: { href: string }) {
+// label/className restyle the trigger (the tab bar's resume.pdf tab uses them).
+export function ResumePreview({
+  href,
+  label = "Preview resume",
+  className = `${buttonStyles.button} ${buttonStyles.secondary}`,
+}: {
+  href: string;
+  label?: ReactNode;
+  className?: string;
+}) {
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      <Button onPress={() => setOpen(true)} className={`${buttonStyles.button} ${buttonStyles.secondary}`}>
-        Preview resume
+      <Button onPress={() => setOpen(true)} className={className}>
+        {label}
       </Button>
 
       <Modal>
-        <Modal.Backdrop isOpen={open} onOpenChange={setOpen} isDismissable variant="transparent">
+        <Modal.Backdrop isOpen={open} onOpenChange={setOpen} isDismissable variant="transparent" className={styles.backdrop}>
           <Modal.Container className={styles.container}>
             <Modal.Dialog className={`${popup.panel} ${styles.panel}`} aria-labelledby="resume-dialog-heading">
               <Modal.Header className={popup.header}>

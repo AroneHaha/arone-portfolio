@@ -72,6 +72,18 @@
   flex: none;
 }
 
+.role {
+  margin: 0;
+  font-size: var(--fs-card);
+  line-height: var(--lh-card);
+  color: var(--text-muted);
+}
+
+.roleValue {
+  font-weight: 600;
+  color: var(--text);
+}
+
 .description {
   margin: 0;
   font-size: var(--fs-card);

@@ -90,6 +90,46 @@
   color: var(--text-strong);
 }
 
+/* Theme toggle: same chrome as the chatbot button, icon only. Press spins the icon a full turn
+   while moon and sun cross-fade; hover tilts it. Reduced motion drops the transition (base.css). */
+.themeButton,
+.themeButton[data-selected="true"] {
+  width: var(--size-target);
+  padding: 0;
+  justify-content: center;
+  background: transparent;
+  color: var(--text-muted);
+  --turn: 0deg;
+  --tilt: 0deg;
+}
+
+.themeButton[data-selected="true"] {
+  --turn: 360deg;
+}
+
+.themeButton:hover,
+.themeButton[data-selected="true"]:hover {
+  background: var(--bg-raised);
+  color: var(--text-strong);
+  --tilt: 30deg;
+}
+
+.themeIcon {
+  display: grid;
+  transform: rotate(calc(var(--turn) + var(--tilt)));
+  transition: transform var(--duration-spin) var(--ease-spin);
+}
+
+.themeIcon > svg {
+  grid-area: 1 / 1;
+  transition: opacity var(--duration-spin);
+}
+
+.themeButton:not([data-selected="true"]) .themeIcon > svg:last-child,
+.themeButton[data-selected="true"] .themeIcon > svg:first-child {
+  opacity: 0;
+}
+
 /* Activity bar */
 /* Side panels stay in view while main scrolls (sticky, not fixed, so the page is still one document). */
 .activityBar,
@@ -184,6 +224,16 @@
 .treeItem:hover {
   background: var(--bg-raised);
   color: var(--text-strong);
+}
+
+/* resume.pdf row: a HeroUI Button that must look like the link rows. */
+.treeButton,
+.treeButton[data-pressed="true"] {
+  height: auto;
+  min-width: 0;
+  justify-content: flex-start;
+  box-shadow: none;
+  transform: none;
 }
 
 .treeCurrent,
@@ -291,6 +341,23 @@
 
 .tab:hover {
   color: var(--text-strong);
+}
+
+/* resume.pdf: a HeroUI Button dressed as an inactive tab (it opens the preview, never becomes current). */
+.tabButton {
+  height: auto;
+  border-left: none;
+  border-bottom: none;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  transition: color var(--duration);
+}
+
+.tabButton:hover,
+.tabButton[data-pressed="true"] {
+  background: transparent;
+  transform: none;
 }
 
 .tabCurrent {

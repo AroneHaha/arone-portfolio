@@ -8,7 +8,7 @@ import { Pill } from "./Pill";
 import styles from "./RepoCard.module.css";
 
 export function RepoCard({ project }: { project: Project }) {
-  const { name, label, description, tech, updated, demo, repo, image, imageAlt } = project;
+  const { name, label, role, description, tech, updated, demo, repo, image, imageAlt } = project;
   const href = demo ?? repo;
 
   return (
@@ -34,6 +34,9 @@ export function RepoCard({ project }: { project: Project }) {
           </h3>
           <Pill className={styles.pill}>{label}</Pill>
         </div>
+        <p className={styles.role}>
+          Role: <span className={styles.roleValue}>{role}</span>
+        </p>
         <p className={styles.description}>{description}</p>
         <div className={styles.meta}>
           {tech.map((t) => (

@@ -10,9 +10,11 @@ export const site = {
   intro:
     "I'm a BSIT student at STI College Balagtas who builds full-stack web apps with Next.js and Laravel. Let's sketch it together, and I'll build it until it works the way you pictured.",
   // Remove when it stops being true (CLAUDE.md 6.1).
-  availability: "Open to internship opportunities starting January 2027",
+  availability: "Open to Software Development Internship Opportunities starting January 2027 (Frontend, Backend, or \nFull-Stack Development).",
   // Set to a file in /public (e.g. "/resume.pdf") to show the "Download resume" button.
   resume: "/resume.pdf" as string | null,
+  // Tab bar entry that opens the resume preview (shown only when resume is set).
+  resumeFile: "resume.pdf",
   contributionsCaption: "Contributions in 2026",
 };
 
@@ -48,6 +50,20 @@ export const chatbot = {
   topicsLabel: "Suggested topics",
 };
 
+// 404 page (app/not-found.tsx): the shell stays, the editor shows this README instead.
+export const notFound = {
+  title: "Page not found · Mark Arone M. Dela Cruz",
+  heading: "Page not found",
+  body: "This address doesn't lead anywhere on my portfolio. The link may have a typo, or the page has moved. Everything lives on one page, so the README is the best place to start.",
+  // Followed by the path the visitor asked for.
+  missing: "Error 404: nothing at",
+  home: "Go to the README",
+  projects: "See my projects",
+};
+
+// Theme toggle in the tab row (TabBar.tsx). Icon only for now: light mode isn't built yet.
+export const themeToggle = { label: "Light mode" };
+
 // One-time guide cursor after the page loads (GuideCursor.tsx): it points at each target in order.
 // target: a folder name from explorerFolders or a root section id (data-guide on the explorer row).
 export const guideTour = [
@@ -82,15 +98,22 @@ export const messageForm = {
   submit: "Send message",
   sending: "Sending…",
   fields: {
-    name: { label: "Name", missing: "Enter your name." },
+    name: { label: "Name", placeholder: "Your name", missing: "Enter your name." },
     email: {
       label: "Email",
+      placeholder: "example@gmail.com",
+      // Tooltip on the (?) after the label.
+      hint: "Enter the Gmail address you want me to reply to.",
       missing: "Enter your email so I can reply.",
       invalid: "Enter an email address like you@gmail.com.",
     },
+    // Optional: no missing message. Sent to Web3Forms as "company".
+    company: { label: "Company or organization", optional: "(optional)" },
     message: { label: "Message", missing: "Write a message before sending." },
   },
-  sent: "Thanks, your message is on its way. I'll reply within a day.",
+  // Success view after sending; the popup then closes by itself.
+  sentTitle: "Message sent",
+  sentText: "Thank you, Arone has been notified. He usually replies within a day.",
   failed: "Your message didn't send. Try again, or email me at",
   notConnected: "This form isn't connected yet. Email me instead at",
   email: "markaronedc@gmail.com",

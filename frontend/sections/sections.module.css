@@ -56,6 +56,16 @@
   color: var(--syntax-green);
 }
 
+/* 404 page: the requested path, as a quiet markdown list item. */
+.missing {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-terminal);
+  line-height: var(--lh-terminal);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

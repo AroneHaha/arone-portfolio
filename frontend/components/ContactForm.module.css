@@ -32,6 +32,54 @@
   color: var(--text);
 }
 
+.optional {
+  color: var(--text-muted);
+}
+
+/* Email label + (?) hint. The button is a 44px target, pulled in with negative margins so the row
+   stays as tall as the other labels. */
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.hint {
+  width: var(--size-target);
+  min-width: var(--size-target);
+  height: var(--size-target);
+  margin: calc(var(--space-3) * -1);
+  padding: 0;
+  border-radius: var(--radius-button);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transform: none;
+  transition: color var(--duration);
+}
+
+.hint:hover,
+.hint[data-pressed="true"] {
+  background: transparent;
+  color: var(--text-strong);
+  transform: none;
+}
+
+.tooltip {
+  max-width: 22em;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-button);
+  box-shadow: none;
+  font-family: var(--font-sans);
+  font-size: var(--fs-card);
+  line-height: var(--lh-card);
+  color: var(--text-strong);
+  word-break: normal;
+}
+
 .input {
   width: 100%;
   min-height: var(--size-target);
@@ -103,10 +151,6 @@
 .submit {
   flex: none;
   margin-left: auto;
-}
-
-.sent {
-  color: var(--syntax-green);
 }
 
 .mailLink {

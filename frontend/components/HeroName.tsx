@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import TechText from "./TechText/TechText";
+import { useTheme } from "./theme";
 import styles from "./HeroName.module.css";
 
 type Metrics = { fontSize: number; letterSpacing: number; inset: number; accent: string };
@@ -11,6 +12,7 @@ type Metrics = { fontSize: number; letterSpacing: number; inset: number; accent:
 export function HeroName({ name }: { name: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [metrics, setMetrics] = useState<Metrics | null>(null);
+  const theme = useTheme();
 
   useEffect(() => {
     const el = ref.current;
@@ -27,7 +29,7 @@ export function HeroName({ name }: { name: string }) {
     read();
     window.addEventListener("resize", read);
     return () => window.removeEventListener("resize", read);
-  }, []);
+  }, [theme]); // re-read --accent when the theme flips
 
   return (
     <>

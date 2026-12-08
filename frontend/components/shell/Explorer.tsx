@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Disclosure, Link } from "@heroui/react";
 import { explorerFolders, sections, site, type SectionId } from "@/data/site";
 import { projectId, projects } from "@/data/projects";
 import { HIGHLIGHT_EVENT } from "@/components/ProjectHighlight";
+import { ResumePreview } from "@/components/ResumePreview";
 import {
   BracesIcon,
   ChevronIcon,
@@ -33,12 +34,12 @@ function FileLabel({ file }: { file: string }) {
   );
 }
 
-function FileRow({ s, active, child = false }: { s: Section; active: SectionId; child?: boolean }) {
+function FileRow({ s, active, child = false }: { s: Section; active: SectionId | null; child?: boolean }) {
   const current = s.id === active;
   return (
     <li>
       <Link
-        href={`#${s.id}`}
+        href={`/#${s.id}`}
         data-guide={s.id}
         aria-current={current ? "true" : undefined}
         className={`${styles.treeItem} ${child ? styles.treeChild : ""} ${current ? styles.treeCurrent : ""}`}
@@ -51,7 +52,7 @@ function FileRow({ s, active, child = false }: { s: Section; active: SectionId; 
 
 type FolderProps = {
   folder: (typeof explorerFolders)[number];
-  active: SectionId;
+  active: SectionId | null;
   selected: string | null;
   onSelect: (id: string) => void;
 };
@@ -61,7 +62,7 @@ function Folder({ folder, active, selected, onSelect }: FolderProps) {
   // A project folder lists the projects instead of its section file, so the folder row stands in for it
   // until a project file is selected.
   const files = folder.withProjects ? [] : sections.filter((s) => folder.ids.includes(s.id));
-  const hiddenCurrent = folder.ids.includes(active) && (!open || (folder.withProjects && !selected));
+  const hiddenCurrent = active !== null && folder.ids.includes(active) && (!open || (folder.withProjects && !selected));
 
   return (
     <li>
@@ -78,7 +79,19 @@ function Folder({ folder, active, selected, onSelect }: FolderProps) {
         <Disclosure.Content>
           <ul className={styles.tree}>
             {files.map((s) => (
-              <FileRow key={s.id} s={s} active={active} child />
+              <Fragment key={s.id}>
+                <FileRow s={s} active={active} child />
+                {/* resume.pdf opens the resume preview (a button, not a section link), right under README.md. */}
+                {s.id === "readme" && site.resume && (
+                  <li>
+                    <ResumePreview
+                      href={site.resume}
+                      label={<FileLabel file={site.resumeFile} />}
+                      className={`${styles.treeItem} ${styles.treeChild} ${styles.treeButton}`}
+                    />
+                  </li>
+                )}
+              </Fragment>
             ))}
             {folder.withProjects &&
               projects.map((p) => {
@@ -87,7 +100,7 @@ function Folder({ folder, active, selected, onSelect }: FolderProps) {
                   <li key={p.file}>
                     {/* Scrolls to the card; the event sends one light lap around it (ProjectHighlight). */}
                     <Link
-                      href={`#${projectId(p)}`}
+                      href={`/#${projectId(p)}`}
                       onPress={() => {
                         onSelect(projectId(p));
                         window.dispatchEvent(new CustomEvent(HIGHLIGHT_EVENT, { detail: projectId(p) }));
@@ -107,7 +120,7 @@ function Folder({ folder, active, selected, onSelect }: FolderProps) {
   );
 }
 
-export function Explorer({ active }: { active: SectionId }) {
+export function Explorer({ active }: { active: SectionId | null }) {
   // The clicked project file stays highlighted until the visitor scrolls out of the projects section.
   const [selected, setSelected] = useState<string | null>(null);
   const [prevActive, setPrevActive] = useState(active);

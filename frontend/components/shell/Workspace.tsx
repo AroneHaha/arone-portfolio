@@ -11,13 +11,15 @@ import { ChatPanel } from "./ChatPanel";
 import styles from "./shell.module.css";
 
 // One source of truth for the current section, so tabs, activity bar and explorer always agree.
-function useActiveSection(): SectionId {
-  const [active, setActive] = useState<SectionId>(sections[0].id);
+// null until the first measure, and for good on a page with no sections (the 404 page): nothing is highlighted.
+function useActiveSection(): SectionId | null {
+  const [active, setActive] = useState<SectionId | null>(null);
 
   useEffect(() => {
     const els = sections
       .map((s) => document.getElementById(s.id))
       .filter((el): el is HTMLElement => el !== null);
+    if (els.length === 0) return;
 
     const update = () => {
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;

@@ -2,6 +2,41 @@
   padding: var(--space-6);
 }
 
+/* Opens and closes with a short scale + fade. The backdrop holds through the close, because the modal
+   unmounts when the backdrop's own exit animation ends. */
+.container[data-entering] {
+  animation: preview-in var(--duration-pop) cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.container[data-exiting],
+.container[data-exiting][data-placement] {
+  animation: preview-out var(--duration-pop) cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+
+.backdrop[data-exiting] {
+  animation: hold var(--duration-pop) forwards;
+}
+
+@keyframes preview-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes preview-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes hold {
+  to {
+    opacity: 1;
+  }
+}
+
 /* Shares the message popup's panel look; wider and taller so the page is readable. */
 .panel.panel {
   width: var(--size-preview);
