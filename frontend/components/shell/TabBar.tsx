@@ -4,6 +4,7 @@ import { chatbot, sections, site, themeToggle, type SectionId } from "@/data/sit
 import { ResumePreview } from "@/components/ResumePreview";
 import { ChatIcon, MoonIcon, SunIcon } from "@/components/icons";
 import { switchTheme, useTheme } from "@/components/theme";
+import { MobileNav } from "./MobileNav";
 import styles from "./shell.module.css";
 
 type Props = {
@@ -15,6 +16,8 @@ type Props = {
 
 // HeroUI Tabs were considered, but they are a tablist that swaps panels; these are in-page links, so Link fits.
 // The chatbot toggle (HeroUI Button) sits at the row's right end and stays put while the tabs scroll.
+// <= 820px the tabs give way to a burger (MobileNav) plus the current file's name, and the chatbot moves to a
+// floating bubble (ChatBubble in Workspace.tsx).
 export function TabBar({ active, chatOpen, onToggleChat, chatTriggerRef }: Props) {
   const theme = useTheme();
   const themeRef = useRef<HTMLButtonElement>(null);
@@ -24,21 +27,16 @@ export function TabBar({ active, chatOpen, onToggleChat, chatTriggerRef }: Props
     const from = box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : { x: innerWidth, y: 0 };
     switchTheme(light ? "light" : "dark", from);
   };
+  const currentFile = sections.find((s) => s.id === active)?.file;
   return (
     <div className={styles.tabRow}>
+      <MobileNav active={active} />
+      {currentFile && <span className={styles.currentFile}>{currentFile}</span>}
       <nav aria-label="Files" className={styles.tabBar}>
         {sections.map((s) => {
           const current = s.id === active;
           return (
             <Fragment key={s.id}>
-              {/* resume.pdf isn't a section: it opens the resume preview instead of scrolling. */}
-              {s.id === "terminal" && site.resume && (
-                <ResumePreview
-                  href={site.resume}
-                  label={site.resumeFile}
-                  className={`${styles.tab} ${styles.tabButton}`}
-                />
-              )}
               <Link
                 href={`/#${s.id}`}
                 aria-current={current ? "true" : undefined}
@@ -46,6 +44,14 @@ export function TabBar({ active, chatOpen, onToggleChat, chatTriggerRef }: Props
               >
                 {s.file}
               </Link>
+              {/* resume.pdf, right after README.md: it isn't a section, so it opens the resume preview instead of scrolling. */}
+              {s.id === "readme" && site.resume && (
+                <ResumePreview
+                  href={site.resume}
+                  label={site.resumeFile}
+                  className={`${styles.tab} ${styles.tabButton}`}
+                />
+              )}
             </Fragment>
           );
         })}
@@ -73,7 +79,7 @@ export function TabBar({ active, chatOpen, onToggleChat, chatTriggerRef }: Props
         aria-label={chatbot.open}
         aria-expanded={chatOpen}
         aria-controls="chat-panel"
-        className={`${styles.chatButton} ${chatOpen ? styles.chatButtonOpen : ""}`}
+        className={`${styles.chatButton} ${styles.chatToggle} ${chatOpen ? styles.chatButtonOpen : ""}`}
       >
         <ChatIcon size={16} strokeWidth={1.8} />
         <span className={styles.chatButtonLabel} aria-hidden="true">

@@ -37,6 +37,9 @@ export const explorerFolders: { name: string; ids: readonly SectionId[]; withPro
   { name: "projects", ids: ["repos"], withProjects: true },
 ];
 
+// Burger menu on phones and tablets (MobileNav.tsx): opens the explorer as a drawer from the left.
+export const mobileNav = { open: "Open files", heading: "Explorer", close: "Close files" };
+
 // Chat side panel (ChatPanel.tsx). Window only for now: sending is disabled until a chatbot is connected.
 export const chatbot = {
   open: "Talk to Chatbot",

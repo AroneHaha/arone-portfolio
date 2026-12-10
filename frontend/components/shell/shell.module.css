@@ -366,18 +366,160 @@
   border-top-color: var(--accent);
 }
 
+/* Phones and tablets: a burger opens the explorer as a drawer, the tab row shows only the current file,
+   and the chatbot becomes a round bubble in the bottom-right corner. All hidden on wider screens. */
+.burger,
+.currentFile,
+.chatBubble {
+  display: none;
+}
+
+.burger,
+.burger:hover {
+  width: var(--size-target);
+  padding: 0;
+  justify-content: center;
+  border-left: none;
+  border-right: 1px solid var(--border);
+}
+
+/* The current file, drawn like the active tab. Plain text: the burger is the way to move around. */
+.currentFile {
+  min-width: 0;
+  align-items: center;
+  min-height: var(--size-target);
+  padding: var(--pad-tab-y) var(--pad-tab-x);
+  background: var(--bg-editor);
+  border-top: var(--border-active) solid var(--accent);
+  border-right: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  color: var(--text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Explorer drawer (HeroUI Drawer, MobileNav.tsx): chrome, so square, flat, sidebar background.
+   Doubled class + attribute beats HeroUI's placement rule. */
+.drawer.drawer[data-placement] {
+  width: var(--size-explorer);
+  padding: 0;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.drawerHeader {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-1) 0 var(--space-4);
+  min-height: var(--size-target);
+  border-bottom: 1px solid var(--border);
+}
+
+.drawerHeading {
+  margin: 0 auto 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: var(--lh-ui);
+  color: var(--text-strong);
+}
+
+.drawerClose {
+  position: static;
+  width: var(--size-target);
+  height: var(--size-target);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color var(--duration), color var(--duration);
+}
+
+.drawerClose:hover {
+  background: var(--bg-raised);
+  color: var(--text-strong);
+}
+
+.drawerBody {
+  margin: 0;
+  padding: var(--space-2) 0;
+}
+
+/* On touch screens the rows need full 44px targets. */
+.drawer .treeItem,
+.drawer .folderRow {
+  min-height: var(--size-target);
+}
+
+/* Chatbot bubble: same 56px green circle as the contact bubble. It shrinks away while the panel is open,
+   and the panel pops out of the same corner (ChatPanel.module.css). */
+.chatBubble {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: 4;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-bubble);
+  min-width: var(--size-bubble);
+  height: var(--size-bubble);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--success);
+  box-shadow: none;
+  color: var(--on-solid);
+  cursor: pointer;
+  transition:
+    background-color var(--duration),
+    transform var(--duration-pop) cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    opacity var(--duration-pop);
+}
+
+.chatBubble:hover {
+  background: var(--success-hover);
+}
+
+.chatBubble[data-pressed="true"] {
+  transform: none;
+}
+
+.chatBubble[data-focus-visible="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chatBubble.chatBubbleHidden {
+  transform: scale(0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform var(--duration-pop) cubic-bezier(0.5, 0, 0.75, 0),
+    opacity var(--duration-pop),
+    visibility 0s var(--duration-pop);
+}
+
 @media (max-width: 820px) {
   .activityBar,
-  .explorer {
+  .explorer,
+  .tabBar,
+  .chatToggle {
     display: none;
   }
 
-  .chatButton {
-    padding: 0;
-    justify-content: center;
+  .burger,
+  .currentFile,
+  .chatBubble {
+    display: flex;
   }
 
-  .chatButtonLabel {
-    display: none;
+  .themeButton {
+    margin-left: auto;
   }
 }

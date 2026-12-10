@@ -176,6 +176,7 @@
   text-align: left;
   white-space: normal;
   color: var(--text);
+  text-decoration: none;
   cursor: pointer;
   transition: background-color var(--duration), color var(--duration);
 }
@@ -288,6 +289,33 @@
 @media (max-width: 820px) {
   .section {
     padding-left: var(--size-gutter-sm);
+  }
+
+  /* Projects sit in one row that swipes sideways instead of stacking; the next card peeks in as the cue. */
+  .grid {
+    display: flex;
+    overflow-x: auto;
+    /* overflow-x: auto alone makes Y scrollable too (the card light's canvas pokes out above and below). */
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--space-3);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-card) transparent;
+  }
+
+  .grid > * {
+    flex: 0 0 min(var(--min-card), 85%);
+    scroll-snap-align: start;
+  }
+
+  /* About: the copy takes the full row, so the portrait always drops below it, centered. */
+  .aboutCopy {
+    flex-basis: 100%;
+  }
+
+  .portrait {
+    margin-inline: auto;
   }
 }
 

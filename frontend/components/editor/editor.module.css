@@ -24,6 +24,10 @@
   border-radius: var(--radius-card);
   padding: var(--space-5);
   overflow-x: auto;
+  /* Hug the grid instead of stretching across the column (it grows a column a week);
+     still capped at the column so narrow screens scroll inside the box. */
+  width: fit-content;
+  max-width: 100%;
 }
 
 .contribGrid {

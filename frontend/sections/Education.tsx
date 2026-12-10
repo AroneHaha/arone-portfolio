@@ -1,5 +1,5 @@
 import { education } from "@/data/education";
-import { Button } from "@heroui/react";
+import { Button, Link } from "@heroui/react";
 import { OpenIcon } from "@/components/icons";
 import styles from "./sections.module.css";
 
@@ -31,19 +31,33 @@ export function Education() {
           <div>
             <h3 className={styles.h3}>{e.certificationsHeading}</h3>
             {/* Ledger: issuer in a mono column, the certificate beside it.
-                shortcut: rows are HeroUI Buttons with hover/press feedback only (by request); wire onPress to the certificate files once they're uploaded. */}
+                A row with an href is a real link to the badge (new tab).
+                shortcut: rows without one are HeroUI Buttons with hover/press feedback only (by request); add an href once the certificate is online. */}
             <ul className={styles.ledger}>
-              {e.certifications.map((c) => (
-                <li key={c.title}>
-                  <Button variant="ghost" className={styles.cert}>
+              {e.certifications.map((c) => {
+                const row = (
+                  <>
                     <span className={styles.issuer}>{c.issuer}</span>
                     <span className={styles.certTitle}>{c.title}</span>
                     <span className={styles.certIcon}>
                       <OpenIcon size={16} strokeWidth={1.8} />
                     </span>
-                  </Button>
-                </li>
-              ))}
+                  </>
+                );
+                return (
+                  <li key={c.title}>
+                    {c.href ? (
+                      <Link href={c.href} target="_blank" rel="noopener noreferrer" className={styles.cert}>
+                        {row}
+                      </Link>
+                    ) : (
+                      <Button variant="ghost" className={styles.cert}>
+                        {row}
+                      </Button>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
             <h3 className={`${styles.h3} ${styles.eduSub}`}>{e.languagesHeading}</h3>
             <p className={styles.muted}>{e.languages}</p>

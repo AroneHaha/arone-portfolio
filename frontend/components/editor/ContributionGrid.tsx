@@ -1,9 +1,9 @@
-import weeks from "@/data/contributions-2026.json";
+import { getContributions } from "@/data/contributions";
 import styles from "./editor.module.css";
 
-// From scratch: no HeroUI heatmap. Levels are a real snapshot of GitHub contributions (0 to 4).
-// shortcut: static snapshot, re-run the gh query in data/README.md to refresh it.
-export function ContributionGrid({ caption }: { caption: string }) {
+// From scratch: no HeroUI heatmap. Levels are real GitHub contributions (0 to 4), refreshed hourly (data/contributions.ts).
+export async function ContributionGrid({ caption }: { caption: string }) {
+  const weeks = await getContributions();
   return (
     <figure className={styles.contribFigure}>
       <div className={styles.contribBox}>

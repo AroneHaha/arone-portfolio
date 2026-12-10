@@ -137,6 +137,12 @@ export const FolderOpenIcon = (p: IconProps) => (
   </Svg>
 );
 
+export const MenuIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </Svg>
+);
+
 export const icons = {
   file: FileIcon,
   repo: RepoIcon,

@@ -87,6 +87,17 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
     if (open) closeRef.current?.focus();
   }, [open]);
 
+  // <= 820px the panel floats over the page: lock the page's scroll while it's open.
+  useEffect(() => {
+    if (!open || !window.matchMedia("(max-width: 820px)").matches) return;
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = prev;
+    };
+  }, [open]);
+
   // While a reply is still "typing", the topic chips wait, so visitors can't stack up questions.
   const replying = sent.some((m) => !m.ready);
 
@@ -99,98 +110,102 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
   }, [sent]);
 
   return (
-    <aside
-      id="chat-panel"
-      aria-labelledby="chat-heading"
-      className={`${styles.chat} ${open ? styles.open : ""}`}
-      inert={!open}
-      onKeyDown={(e) => e.key === "Escape" && onClose()}
-    >
-      <div className={styles.inner}>
-        <header className={styles.header}>
-          <h2 id="chat-heading" className={styles.heading}>
-            {chatbot.heading}
-          </h2>
-          <Button ref={closeRef} isIconOnly variant="ghost" aria-label={chatbot.close} onPress={onClose} className={styles.iconButton}>
-            <CloseIcon size={18} strokeWidth={1.8} />
-          </Button>
-        </header>
-
-        {/* On phones the panel covers the page, so following an in-page link closes it to show the target. */}
-        <div
-          ref={logRef}
-          className={styles.messages}
-          role="log"
-          onClick={(e) => {
-            const a = (e.target as HTMLElement).closest('a[href^="/#"]');
-            if (a && window.matchMedia("(max-width: 820px)").matches) onClose();
-          }}
-        >
-          <BotMessage>
-            <p>{chatbot.greeting}</p>
-            <p>
-              {chatbot.notReady} <ContactLink />
-            </p>
-          </BotMessage>
-          {sent.map((m) => (
-            <div key={m.id} className={styles.thread}>
-              <p className={`${styles.userMessage} ${styles.reveal}`}>{m.text}</p>
-              {/* Distinct keys so the answer mounts fresh (and plays its entrance) when the dots finish. */}
-              {!m.ready ? (
-                <BotMessage key="typing">
-                  <span className={styles.typing} aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                </BotMessage>
-              ) : m.topic ? (
-                <TopicAnswer key="answer" topic={m.topic} />
-              ) : (
-                <BotMessage key="answer" reveal>
-                  <p>
-                    {chatbot.reply} <ContactLink />
-                  </p>
-                </BotMessage>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* isPending, not isDisabled: presses are ignored but a focused chip keeps keyboard focus. */}
-        <div role="group" aria-label={chatbot.topicsLabel} className={styles.topics}>
-          {chatTopics.map((t) => (
-            <Button
-              key={t.label}
-              variant="ghost"
-              isPending={replying}
-              onPress={() => post(t.label, t)}
-              className={styles.topic}
-            >
-              {t.label}
+    <>
+      {/* <= 820px only (CSS): a clear layer over the page, so a tap outside the panel closes it and does nothing else. */}
+      {open && <div className={styles.backdrop} onClick={onClose} aria-hidden="true" />}
+      <aside
+        id="chat-panel"
+        aria-labelledby="chat-heading"
+        className={`${styles.chat} ${open ? styles.open : ""}`}
+        inert={!open}
+        onKeyDown={(e) => e.key === "Escape" && onClose()}
+      >
+        <div className={styles.inner}>
+          <header className={styles.header}>
+            <h2 id="chat-heading" className={styles.heading}>
+              {chatbot.heading}
+            </h2>
+            <Button ref={closeRef} isIconOnly variant="ghost" aria-label={chatbot.close} onPress={onClose} className={styles.iconButton}>
+              <CloseIcon size={18} strokeWidth={1.8} />
             </Button>
-          ))}
-        </div>
+          </header>
 
-        {/* Disabled for now (by request): a disabled fieldset turns off the textarea and send button inside it.
-            Remove `disabled` to let visitors type again; they'd get the chatbot.reply message. */}
-        <fieldset disabled className={styles.composer}>
-          {/* Sources, commands, models, effort (and with it the sparks and glow) and dictation are all off:
-              none of them would do anything here. width is only a cap; the composer's CSS limits it to 100%. */}
-          <PromptBar
-            placeholder={chatbot.placeholder}
-            sources={[]}
-            commands={[]}
-            models={[]}
-            efforts={[]}
-            background="var(--bg-editor)"
-            color="var(--text-strong)"
-            width={9999}
-            onSend={(text) => post(text)}
-            className={styles.prompt}
-          />
-        </fieldset>
-      </div>
-    </aside>
+          {/* On phones the panel covers the page, so following an in-page link closes it to show the target. */}
+          <div
+            ref={logRef}
+            className={styles.messages}
+            role="log"
+            onClick={(e) => {
+              const a = (e.target as HTMLElement).closest('a[href^="/#"]');
+              if (a && window.matchMedia("(max-width: 820px)").matches) onClose();
+            }}
+          >
+            <BotMessage>
+              <p>{chatbot.greeting}</p>
+              <p>
+                {chatbot.notReady} <ContactLink />
+              </p>
+            </BotMessage>
+            {sent.map((m) => (
+              <div key={m.id} className={styles.thread}>
+                <p className={`${styles.userMessage} ${styles.reveal}`}>{m.text}</p>
+                {/* Distinct keys so the answer mounts fresh (and plays its entrance) when the dots finish. */}
+                {!m.ready ? (
+                  <BotMessage key="typing">
+                    <span className={styles.typing} aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  </BotMessage>
+                ) : m.topic ? (
+                  <TopicAnswer key="answer" topic={m.topic} />
+                ) : (
+                  <BotMessage key="answer" reveal>
+                    <p>
+                      {chatbot.reply} <ContactLink />
+                    </p>
+                  </BotMessage>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* isPending, not isDisabled: presses are ignored but a focused chip keeps keyboard focus. */}
+          <div role="group" aria-label={chatbot.topicsLabel} className={styles.topics}>
+            {chatTopics.map((t) => (
+              <Button
+                key={t.label}
+                variant="ghost"
+                isPending={replying}
+                onPress={() => post(t.label, t)}
+                className={styles.topic}
+              >
+                {t.label}
+              </Button>
+            ))}
+          </div>
+
+          {/* Disabled for now (by request): a disabled fieldset turns off the textarea and send button inside it.
+              Remove `disabled` to let visitors type again; they'd get the chatbot.reply message. */}
+          <fieldset disabled className={styles.composer}>
+            {/* Sources, commands, models, effort (and with it the sparks and glow) and dictation are all off:
+                none of them would do anything here. width is only a cap; the composer's CSS limits it to 100%. */}
+            <PromptBar
+              placeholder={chatbot.placeholder}
+              sources={[]}
+              commands={[]}
+              models={[]}
+              efforts={[]}
+              background="var(--bg-editor)"
+              color="var(--text-strong)"
+              width={9999}
+              onSend={(text) => post(text)}
+              className={styles.prompt}
+            />
+          </fieldset>
+        </div>
+      </aside>
+    </>
   );
 }

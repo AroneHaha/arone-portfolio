@@ -22,7 +22,7 @@ export function Readme() {
           <p className={styles.lead}>{site.intro}</p>
           {site.availability && <p className={styles.availability}>- {site.availability}</p>}
           <div className={styles.actions}>
-            <ButtonLink href="#repos" variant="primary">
+            <ButtonLink href="#repos" variant="primary" sound>
               See my projects
             </ButtonLink>
             {site.resume && <ResumePreview href={site.resume} />}

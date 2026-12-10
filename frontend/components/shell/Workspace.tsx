@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { sections, type SectionId } from "@/data/site";
+import { Button } from "@heroui/react";
+import { chatbot, sections, type SectionId } from "@/data/site";
+import { ChatIcon } from "@/components/icons";
 import { TitleBar } from "./TitleBar";
 import { ActivityBar } from "./ActivityBar";
 import { Explorer } from "./Explorer";
@@ -49,9 +51,12 @@ export function Workspace({ children }: { children: React.ReactNode }) {
   const active = useActiveSection();
   const [chatOpen, setChatOpen] = useState(false);
   const chatTrigger = useRef<HTMLButtonElement>(null);
+  const chatBubble = useRef<HTMLButtonElement>(null);
   const closeChat = () => {
     setChatOpen(false);
-    chatTrigger.current?.focus();
+    // Back to whichever toggle is on screen: the tab-row button, or the bubble at <= 820px.
+    const phone = window.matchMedia("(max-width: 820px)").matches;
+    (phone ? chatBubble : chatTrigger).current?.focus();
   };
 
   return (
@@ -74,6 +79,18 @@ export function Workspace({ children }: { children: React.ReactNode }) {
         </main>
         <ChatPanel open={chatOpen} onClose={closeChat} />
       </div>
+      {/* <= 820px only (CSS): the chatbot as a round bubble in the bottom-right corner; the panel pops out of it. */}
+      <Button
+        ref={chatBubble}
+        isIconOnly
+        aria-label={chatbot.open}
+        aria-expanded={chatOpen}
+        aria-controls="chat-panel"
+        onPress={() => setChatOpen(true)}
+        className={`${styles.chatBubble} ${chatOpen ? styles.chatBubbleHidden : ""}`}
+      >
+        <ChatIcon size={24} strokeWidth={1.8} />
+      </Button>
       <GuideCursor />
     </div>
   );

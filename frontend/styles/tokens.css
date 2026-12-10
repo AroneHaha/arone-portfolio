@@ -106,6 +106,7 @@
   --size-portrait: 320px;
   --size-marquee: 320px;
   --size-chat: 400px;
+  --size-chat-height: 640px; /* tallest the floating chat gets at <= 820px */
   --max-hero: 760px;
   --max-grid: 980px;
   /* Centered content column: the 980px content plus the line-number gutter to its left. */

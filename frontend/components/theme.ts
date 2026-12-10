@@ -38,7 +38,12 @@ export function switchTheme(theme: Theme, from: { x: number; y: number }) {
     return setTheme(theme);
   }
   const r = Math.hypot(Math.max(from.x, innerWidth - from.x), Math.max(from.y, innerHeight - from.y));
+  // HeroUI's base.css sets :root { view-transition-name: none }, which leaves no root snapshot to clip
+  // (the switch was instant). Name it only for this transition, so the page stays interactive otherwise.
+  const html = document.documentElement;
+  html.style.viewTransitionName = "root";
   const transition = document.startViewTransition(() => setTheme(theme));
+  transition.finished.finally(() => html.style.removeProperty("view-transition-name"));
   transition.ready.then(() => {
     document.documentElement.animate(
       { clipPath: [`circle(0px at ${from.x}px ${from.y}px)`, `circle(${r}px at ${from.x}px ${from.y}px)`] },
