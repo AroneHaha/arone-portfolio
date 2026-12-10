@@ -49,8 +49,7 @@
   color: var(--text-strong);
 }
 
-.nameLink,
-.codeLink {
+.nameLink {
   display: inline-flex;
   align-items: center;
   min-height: var(--size-target);
@@ -62,8 +61,7 @@
   cursor: pointer;
 }
 
-.nameLink:hover,
-.codeLink:hover {
+.nameLink:hover {
   color: var(--accent-hover);
 }
 
@@ -113,8 +111,4 @@
   width: var(--size-dot);
   height: var(--size-dot);
   border-radius: var(--radius-pill);
-}
-
-.codeLink {
-  margin-left: auto;
 }

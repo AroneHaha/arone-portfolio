@@ -8,8 +8,8 @@ import { Pill } from "./Pill";
 import styles from "./RepoCard.module.css";
 
 export function RepoCard({ project }: { project: Project }) {
-  const { name, label, role, description, tech, updated, demo, repo, image, imageAlt } = project;
-  const href = demo ?? repo;
+  // Only the live demo is linked (by request): visitors don't need the repos.
+  const { name, label, role, description, tech, updated, demo: href, image, imageAlt } = project;
 
   return (
     <Card className={styles.card} render={(props) => <article {...props} />}>
@@ -46,11 +46,6 @@ export function RepoCard({ project }: { project: Project }) {
             </span>
           ))}
           <span>Updated {updated}</span>
-          {demo && repo && (
-            <Link href={repo} target="_blank" rel="noopener noreferrer" className={styles.codeLink}>
-              Code
-            </Link>
-          )}
         </div>
       </div>
     </Card>
